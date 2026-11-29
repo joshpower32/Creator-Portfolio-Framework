@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Run from the creator-portfolio root: node scripts/download-assets.js
+// Run from the creator-portfolio root: PEXELS_KEY=zzz node scripts/download-assets.js
 // Downloads all photos and videos from Pexels into assets/ for local hosting.
 
 import { createWriteStream, mkdirSync, existsSync, statSync } from "fs";
@@ -9,7 +9,11 @@ import { fileURLToPath } from "url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(__dirname, "..");
-const PEXELS_KEY = "4SuTxTJkprUsJAP1CZoSkd412wKx4EuXt7xfK5HzZf9DreiCe8Wv0twm";
+const PEXELS_KEY = process.env.PEXELS_KEY;
+if (!PEXELS_KEY) {
+  console.error("Missing PEXELS_KEY environment variable.");
+  process.exit(1);
+}
 
 const PHOTO_IDS = [
   29940495, 35587808, 30736118, 4355345, 2418518, 30472385, 30736117,

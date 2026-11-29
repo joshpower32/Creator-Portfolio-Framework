@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Run from creator-portfolio root:
-// R2_ACCESS_KEY=xxx R2_SECRET_KEY=yyy node scripts/upload-to-r2.js
+// PEXELS_KEY=zzz R2_ACCESS_KEY=xxx R2_SECRET_KEY=yyy node scripts/upload-to-r2.js
 
 import { S3Client, PutObjectCommand, HeadObjectCommand } from "@aws-sdk/client-s3";
 import { createWriteStream, statSync, unlinkSync, readFileSync } from "fs";
@@ -11,7 +11,11 @@ import { tmpdir } from "os";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
-const PEXELS_KEY = "4SuTxTJkprUsJAP1CZoSkd412wKx4EuXt7xfK5HzZf9DreiCe8Wv0twm";
+const PEXELS_KEY = process.env.PEXELS_KEY;
+if (!PEXELS_KEY) {
+  console.error("Missing PEXELS_KEY environment variable.");
+  process.exit(1);
+}
 const ACCOUNT_ID = "73f90c1d6e7edf174ff88b3f117515ce";
 const BUCKET     = "powerstudio-creator-portfolio";
 const PUBLIC_URL = "https://pub-90343f1a234549689c19246f72b2487c.r2.dev";
@@ -21,7 +25,7 @@ const SECRET_KEY = process.env.R2_SECRET_KEY;
 
 if (!ACCESS_KEY || !SECRET_KEY) {
   console.error("✗ Missing R2 credentials.");
-  console.error("  Run: R2_ACCESS_KEY=xxx R2_SECRET_KEY=yyy node scripts/upload-to-r2.js");
+  console.error("  Run: PEXELS_KEY=zzz R2_ACCESS_KEY=xxx R2_SECRET_KEY=yyy node scripts/upload-to-r2.js");
   process.exit(1);
 }
 

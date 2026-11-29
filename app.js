@@ -33,13 +33,11 @@ const VIDEO_IDS = [
   7719656,  8508647,   // slide 7  — model posing, studio
   8943618,  3403226,   // slide 8  — posed video shoot
 ];
-const VID_CACHE_KEY = "creator_vidcache_v15";
 
 const USE_LOCAL_ASSETS = false;
-const ASSET_BASE = "assets"; // photos/videos/posters ship with the site — no R2/CDN or Pexels calls at runtime
+const ASSET_BASE = "assets"; // photos/videos/posters ship with the site — no R2/CDN or Pexels calls at runtime (when true)
 
 const CONFIG = {
-  pexelsKey: "4SuTxTJkprUsJAP1CZoSkd412wKx4EuXt7xfK5HzZf9DreiCe8Wv0twm",
   web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
   creatorEmail: "hello@yourcreator.com",
   creatorName: "@YourName",
@@ -243,26 +241,16 @@ async function loadVideos() {
     return;
   }
 
-  // Pexels API fallback
-  let vidCache = JSON.parse(localStorage.getItem(VID_CACHE_KEY) || "{}");
-  try {
-    const fetched = await Promise.all(VIDEO_IDS.map(async (id) => {
-      if (id === null) return { _blank: true };
-      if (vidCache[id]) return vidCache[id];
-      try {
-        const res = await fetch(`https://api.pexels.com/videos/videos/${id}`,
-          { headers: { Authorization: CONFIG.pexelsKey } });
-        if (!res.ok) return null;
-        const v = await res.json();
-        vidCache[id] = v;
-        return v;
-      } catch { return null; }
-    }));
-    localStorage.setItem(VID_CACHE_KEY, JSON.stringify(vidCache));
-    galleryVideos = fetched.filter(v => v && (v._blank || getBestVideoSrc(v)));
-    renderVideoGallery();
-    renderVideoDots();
-  } catch {}
+  // Video addresses come from video-data.js (built by scripts/build-video-data.mjs),
+  // so the browser needs no API key.
+  const data = window.VIDEO_DATA || {};
+  galleryVideos = VIDEO_IDS.map(id => data[id]).filter(v => v && getBestVideoSrc(v));
+  if (!galleryVideos.length) {
+    console.warn("No video data found. Run scripts/build-video-data.mjs");
+    return;
+  }
+  renderVideoGallery();
+  renderVideoDots();
 }
 
 function renderVideoGallery() {
