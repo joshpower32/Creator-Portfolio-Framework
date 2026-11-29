@@ -35,7 +35,7 @@ const VIDEO_IDS = [
 ];
 const VID_CACHE_KEY = "creator_vidcache_v15";
 
-const USE_LOCAL_ASSETS = true;
+const USE_LOCAL_ASSETS = false;
 const ASSET_BASE = "assets"; // photos/videos/posters ship with the site — no R2/CDN or Pexels calls at runtime
 
 const CONFIG = {
