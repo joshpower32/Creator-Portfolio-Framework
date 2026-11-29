@@ -279,3 +279,24 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
     h1 { font-size: 1.8rem; }
     h2 { font-size: 1.4rem; }
 }
+
+/* ===== Design polish ===== */
+:root { --font-head: "Bodoni Moda", Didot, Georgia, serif; --font-body: "Manrope", system-ui, sans-serif; }
+h1, h2, h3, h4 { font-weight: 500; }
+.hero { display: flex; align-items: center; border-bottom: 1px solid var(--brand-soft); }
+.hero > .container { width: 100%; }
+.hero-bg::after { background: linear-gradient(90deg, rgba(10,10,10,.92) 0%, rgba(10,10,10,.72) 45%, rgba(10,10,10,.28) 100%); }
+.hero-content h1 { background: none; -webkit-text-fill-color: currentColor; color: #fff; font-size: clamp(3rem, 9vw, 5.6rem); line-height: 1; overflow-wrap: anywhere; }
+.hero-subtitle { color: #fff; }
+.hero-for { color: #ffb3d1; }
+@media (max-width: 768px) { .hero-bg::after { background: linear-gradient(180deg, rgba(10,10,10,.5) 0%, rgba(10,10,10,.9) 70%); } }
+
+/* Finishing details */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+::selection { background: var(--brand); color: var(--bg); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+.btn { letter-spacing: .01em; }
+@media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
+.hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.65); }
+.hero .btn-ghost:hover { background: rgba(255,255,255,.12); }

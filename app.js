@@ -39,20 +39,20 @@ const ASSET_BASE = "assets"; // photos/videos/posters ship with the site — no 
 
 const CONFIG = {
   web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
-  creatorEmail: "hello@yourcreator.example",
-  creatorName: "@YourName",
+  creatorEmail: "hello@marasolenne.example",
+  creatorName: "Mara Solenne",
 };
 
 // url: "#" — placeholder only. Real creator-specific profile links get filled
 // in during customization; leaving real handles here would point to
 // unrelated third-party accounts that happen to own "yourname".
 const SOCIAL_LINKS = [
-  { id: "instagram", name: "Instagram", icon: "📷", url: "#", handle: "@yourname", sub: "Daily photos, stories & behind-the-scenes", cta: "Follow Me" },
-  { id: "tiktok", name: "TikTok", icon: "🎵", url: "#", handle: "@yourname", sub: "Trending videos & viral content", cta: "Follow on TikTok" },
-  { id: "booking", name: "Booking", icon: "📅", url: "#", handle: "yourname", sub: "Check availability & book a shoot", cta: "Book Now" },
-  { id: "twitter", name: "Twitter / X", icon: "𝕏", url: "#", handle: "@yourname", sub: "Uncensored thoughts, polls & updates", cta: "Follow Me" },
-  { id: "youtube", name: "YouTube", icon: "▶️", url: "#", handle: "@yourname", sub: "Full-length videos, vlogs & Q&As", cta: "Subscribe" },
-  { id: "twitch", name: "Twitch", icon: "📺", url: "#", handle: "yourname", sub: "Live streams — hang out in real time", cta: "Follow & Watch Live" },
+  { id: "instagram", name: "Instagram", icon: "📷", url: "#", handle: "@mara.demo", sub: "Daily photos, stories & behind-the-scenes", cta: "Follow Me" },
+  { id: "tiktok", name: "TikTok", icon: "🎵", url: "#", handle: "@mara.demo", sub: "Trending videos & viral content", cta: "Follow on TikTok" },
+  { id: "booking", name: "Booking", icon: "📅", url: "#", handle: "mara.demo", sub: "Check availability & book a shoot", cta: "Book Now" },
+  { id: "twitter", name: "Twitter / X", icon: "𝕏", url: "#", handle: "@mara.demo", sub: "Uncensored thoughts, polls & updates", cta: "Follow Me" },
+  { id: "youtube", name: "YouTube", icon: "▶️", url: "#", handle: "@mara.demo", sub: "Full-length videos, vlogs & Q&As", cta: "Subscribe" },
+  { id: "twitch", name: "Twitch", icon: "📺", url: "#", handle: "mara.demo", sub: "Live streams — hang out in real time", cta: "Follow & Watch Live" },
 ];
 
 const PRODUCTS = [
