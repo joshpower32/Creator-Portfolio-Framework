@@ -39,7 +39,7 @@ const ASSET_BASE = "assets"; // photos/videos/posters ship with the site — no 
 
 const CONFIG = {
   web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
-  creatorEmail: "hello@yourcreator.com",
+  creatorEmail: "hello@yourcreator.example",
   creatorName: "@YourName",
 };
 
@@ -556,6 +556,11 @@ async function submitContact(formData) {
   const btn = contactForm.querySelector('button[type="submit"]');
 
   if (!CONFIG.web3formsKey || CONFIG.web3formsKey === KEY_PLACEHOLDER) {
+    // Demo sites use .example addresses: confirm on screen instead of opening an email app
+    if (/\.example$/.test(CONFIG.creatorEmail)) {
+      toast("Demo only: nothing was sent. On a live site, this goes to the business.");
+      return;
+    }
     const subject = encodeURIComponent(`Message from ${formData.get("name") || "website"}`);
     const body = encodeURIComponent([...formData.entries()].map(([k, v]) => `${k}: ${v}`).join("\n"));
     window.location.href = `mailto:${CONFIG.creatorEmail}?subject=${subject}&body=${body}`;
@@ -650,3 +655,10 @@ renderProducts();
 loadAboutPhoto();
 loadHeroBg();
 
+// Placeholder links (href="#") explain themselves until real addresses are added
+document.addEventListener("click", (e) => {
+  const link = e.target.closest('a[href="#"]');
+  if (!link) return;
+  e.preventDefault();
+  toast("Demo link: your own link goes here.");
+});
