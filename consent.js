@@ -221,6 +221,15 @@
 
   // ---------- Init ----------
   function init() {
+    // Nothing optional to consent to (no maps, embeds or analytics): no banner and no
+    // "Cookie settings" control, since a choice that changes nothing would mislead visitors.
+    if (!Object.keys(CATS).length) {
+      document.querySelectorAll("[data-cc-open]").forEach(function (b) {
+        var li = b.closest("li");
+        (li || b).hidden = true;
+      });
+      return;
+    }
     document.querySelectorAll("[data-cc-open]").forEach(function (b) {
       b.addEventListener("click", function (e) { e.preventDefault(); openPrefs(); });
     });
