@@ -255,7 +255,7 @@ h1, h2, h3, h4 { font-family: var(--font-head); font-weight: 600; line-height: 1
 /* ---------- Footer ---------- */
 .footer { background: var(--surface); border-top: 1px solid var(--line); padding: 60px 0 20px; margin-top: 80px; }
 .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; }
-.footer-section h4 { margin: 0 0 12px; font-size: 1.05rem; color: var(--brand); }
+.footer-section h4, .footer-section .ps-h4 { margin: 0 0 12px; font-size: 1.05rem; color: var(--brand); }
 .footer-section p { margin: 0; color: var(--muted); font-size: .9rem; line-height: 1.6; }
 .footer-section ul { list-style: none; padding: 0; margin: 0; }
 .footer-section li { margin: 6px 0; }
@@ -300,3 +300,37 @@ p, li { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .btn:hover { transform: none; } }
 .hero .btn-ghost { color: #fff; border-color: rgba(255,255,255,.65); }
 .hero .btn-ghost:hover { background: rgba(255,255,255,.12); }
+
+/* ---------- PowerStudio accessibility baseline ---------- */
+.skip-link { position: absolute; left: 16px; top: -80px; z-index: 1000; padding: 12px 20px; border-radius: 10px; font-weight: 700; text-decoration: none; background: var(--ps-skip-bg, #111); color: var(--ps-skip-ink, #fff); box-shadow: 0 8px 24px rgba(0,0,0,.35); }
+.skip-link:focus { top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+:focus-visible { outline: 3px solid var(--ps-focus, var(--brand, currentColor)); outline-offset: 3px; }
+main:focus { outline: none; }
+footer a:not(.btn):not([class*="btn"]):not(.brand) { text-decoration: underline; text-underline-offset: 3px; }
+.ps-map { position: relative; width: 100%; height: 100%; min-height: var(--ps-map-h, 360px); }
+.ps-map .cc-embed, .ps-map iframe { min-height: var(--ps-map-h, 360px); }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* PowerStudio contrast fixes */
+.btn-primary { background: #d6005c; color: #fff; }
+.btn-primary:hover { background: #b0004b; }
+.product-badge { background: #d6005c; color: #fff; }
+
+.ps-h4 { font-size: 1em; }
+
+/* Gallery items are real buttons now (keyboard + screen reader friendly) */
+.slide-btn { flex: 0 0 calc(50% - 6px); width: calc(50% - 6px); padding: 0; margin: 0; border: 0; background: none; cursor: pointer; border-radius: var(--radius); display: block; }
+.slide-btn > img, .slide-btn > video { width: 100% !important; flex: none !important; display: block; pointer-events: none; }
+.slide-btn:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.gallery-dots { gap: 4px; }
+.gallery-dots button { width: 24px; height: 24px; border: 0; background: transparent; position: relative; border-radius: 12px; }
+.gallery-dots button::before { content: ""; position: absolute; left: 7px; right: 7px; top: 7px; bottom: 7px; border-radius: 50%; border: 1px solid var(--brand); }
+.gallery-dots button.active { width: 40px; background: transparent; }
+.gallery-dots button.active::before { background: var(--brand); border-radius: 5px; }
+
+.ps-motion-row { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.exc-badge { background: #d6005c; color: #fff; }
+.footer .ps-legal ul { justify-content: center; }

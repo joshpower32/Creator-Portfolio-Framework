@@ -1,0 +1,109 @@
+{
+  "_about": "Settings for the PowerStudio compliance kit. After editing: python3 <path>/_compliance-kit/build.py .",
+  "demo": false,
+  "last_updated": "December 13, 2026",
+  "home": "index.html",
+  "business": {
+    "name": "Mara Solenne",
+    "address": [
+      "Online creator",
+      "Ontario, Canada"
+    ],
+    "city": "Toronto",
+    "province": "Ontario",
+    "phone": "Contact through the form on this website",
+    "email": "hello@marasolenne.example"
+  },
+  "hosting": {
+    "name": "Netlify",
+    "policy": "https://www.netlify.com/privacy/"
+  },
+  "third_parties": [
+    {
+      "name": "GitHub Pages",
+      "purpose": "Hosts this website and receives standard technical data (such as IP address) to deliver it securely.",
+      "policy": "https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+    },
+    {
+      "name": "Web3Forms",
+      "purpose": "Delivers messages from our website forms to our email inbox.",
+      "policy": "https://web3forms.com/dpa"
+    },
+    {
+      "name": "Pexels",
+      "purpose": "Serves some of the photos on this website from its image servers.",
+      "policy": "https://www.pexels.com/privacy-policy/"
+    },
+    {
+      "name": "Stripe",
+      "purpose": "Processes payments for memberships and merchandise. We never see your full card number.",
+      "policy": ""
+    }
+  ],
+  "forms": [
+    {
+      "name": "Contact form",
+      "fields": "your name, email, subject and message",
+      "marketing": true
+    }
+  ],
+  "embeds": [],
+  "booking": {
+    "enabled": false
+  },
+  "refunds": {
+    "enabled": true,
+    "summary": "Memberships can be cancelled any time. Merch can be returned within 30 days if it's unused.",
+    "sections": [
+      {
+        "heading": "Memberships and subscriptions",
+        "paragraphs": [
+          "You can cancel a membership at any time, and it stays active until the end of the period you've paid for. Because exclusive content is available as soon as you join, we don't refund partial periods, except where the law requires it or if you were charged in error."
+        ]
+      },
+      {
+        "heading": "Digital content",
+        "paragraphs": [
+          "Digital downloads and one-time content purchases are delivered right away, so they can't be returned. If a file doesn't work, contact us and we'll fix it or refund you."
+        ]
+      },
+      {
+        "heading": "Merchandise",
+        "paragraphs": [
+          "Unused merch in its original condition can be returned within 30 days of delivery for a refund. Items that arrive damaged or wrong are replaced or refunded at our cost; just send a photo within 7 days."
+        ]
+      },
+      {
+        "heading": "How refunds are paid",
+        "paragraphs": [
+          "Approved refunds go back to your original payment method through Stripe, usually within 5 to 10 business days."
+        ]
+      }
+    ]
+  },
+  "motion_toggle": true,
+  "theme": {
+    "bg": "#0a0a0a",
+    "surface": "#141414",
+    "ink": "#ffffff",
+    "muted": "#b0b0b0",
+    "line": "#2a2a2a",
+    "brand": "#ff006e",
+    "on_brand": "#111111",
+    "link": "#ff006e",
+    "focus": "#ff006e",
+    "font_head": "\"Bodoni Moda\", Didot, Georgia, serif",
+    "font_body": "\"Manrope\", system-ui, sans-serif",
+    "form_accent": "#ff006e",
+    "form_error": "#ffa799",
+    "fonts_css": "fonts.css"
+  },
+  "upgrade": {
+    "forms": {
+      "contactForm": {
+        "purpose": "reply to my message",
+        "marketing": true
+      }
+    }
+  }
+}

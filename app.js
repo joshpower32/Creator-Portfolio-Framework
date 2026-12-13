@@ -90,6 +90,19 @@ async function loadGalleryImages() {
 
 function slideCount() { return Math.max(1, Math.ceil(galleryPhotos.length / 2)); }
 
+// --- Carousel accessibility helpers ---
+// Seamless-loop clones are hidden from screen readers and keyboard; only the
+// slide on screen can be reached with Tab.
+function psClone(html) { return html.replace('<div class="gallery-slide">', '<div class="gallery-slide" aria-hidden="true" inert>'); }
+function psOnlyCurrent(grid, pos) {
+  grid.querySelectorAll(".gallery-slide").forEach((s, i) => { s.inert = i !== pos; s.toggleAttribute("aria-hidden", i !== pos); });
+}
+// Pause / play the looping gallery videos with the site-wide motion toggle (WCAG 2.2.2)
+document.addEventListener("ps:motion", (e) => {
+  document.querySelectorAll("#videoGrid video").forEach((v) => { if (e.detail.paused) v.pause(); });
+  if (!e.detail.paused && typeof playCurrentVideoSlide === "function" && document.getElementById("videoGrid")) playCurrentVideoSlide();
+});
+
 // Render paired slides — each slide = 2 photos side by side
 function renderGallery() {
   const grid = $("galleryGrid");
@@ -103,12 +116,12 @@ function renderGallery() {
     const p1 = galleryPhotos[i];
     const p2 = galleryPhotos[i + 1];
     slides.push(`<div class="gallery-slide">
-      <img src="${esc(p1.src.large)}" alt="Photo ${i + 1}" loading="lazy" onclick="openLightbox(${i})" title="Click to view full size">
-      ${p2 ? `<img src="${esc(p2.src.large)}" alt="Photo ${i + 2}" loading="lazy" onclick="openLightbox(${i + 1})" title="Click to view full size">` : ""}
+      <button type="button" class="slide-btn" onclick="openLightbox(${i})" aria-label="View gallery photo ${i + 1} full size"><img src="${esc(p1.src.large)}" alt="" loading="lazy"></button>
+      ${p2 ? `<button type="button" class="slide-btn" onclick="openLightbox(${i + 1})" aria-label="View gallery photo ${i + 2} full size"><img src="${esc(p2.src.large)}" alt="" loading="lazy"></button>` : ""}
     </div>`);
   }
   // [clone of last] + real slides + [clone of first] = seamless both-direction wrap
-  if (slides.length) grid.innerHTML = [slides[sc - 1], ...slides, slides[0]].join("");
+  if (slides.length) grid.innerHTML = [psClone(slides[sc - 1]), ...slides, psClone(slides[0])].join("");
   updateGalleryScroll();
 }
 
@@ -116,13 +129,14 @@ function updateGalleryScroll() {
   const total = slideCount() + 2;
   // real slide 0 is at DOM pos 1, so offset by 1
   $("galleryGrid").style.transform = `translateX(${-(currentSlide + 1) * (100 / total)}%)`;
+  psOnlyCurrent($("galleryGrid"), currentSlide + 1);
 }
 
 function renderGalleryDots() {
   const sc = slideCount();
   const active = ((currentSlide % sc) + sc) % sc;
   $("galleryDots").innerHTML = Array.from({ length: sc }, (_, i) =>
-    `<button class="gallery-dot ${i === active ? "active" : ""}" onclick="setSlide(${i})" aria-label="Slide ${i + 1}"></button>`
+    `<button type="button" class="gallery-dot ${i === active ? "active" : ""}" onclick="setSlide(${i})" aria-label="Photo slide ${i + 1}" aria-pressed="${i === active}"></button>`
   ).join("");
 }
 
@@ -269,13 +283,13 @@ function renderVideoGallery() {
     const i2 = vidIdx;
     if (v2 && !v2._blank) vidIdx++;
     const slot1 = v1._blank ? '' :
-      `<video src="${esc(getBestVideoSrc(v1))}" muted loop playsinline preload="none" poster="${esc(v1.image || '')}" onclick="openVideoLightbox(${i1})" onerror="handleVideoError(this)" title="Click to watch full screen"></video>`;
+      `<button type="button" class="slide-btn" onclick="openVideoLightbox(${i1})" aria-label="Play video ${i1 + 1} full screen"><video src="${esc(getBestVideoSrc(v1))}" muted loop playsinline preload="none" poster="${esc(v1.image || '')}" onerror="handleVideoError(this)" aria-hidden="true" tabindex="-1"></video></button>`;
     const slot2 = (!v2 || v2._blank) ? '' :
-      `<video src="${esc(getBestVideoSrc(v2))}" muted loop playsinline preload="none" poster="${esc(v2.image || '')}" onclick="openVideoLightbox(${i2})" onerror="handleVideoError(this)" title="Click to watch full screen"></video>`;
+      `<button type="button" class="slide-btn" onclick="openVideoLightbox(${i2})" aria-label="Play video ${i2 + 1} full screen"><video src="${esc(getBestVideoSrc(v2))}" muted loop playsinline preload="none" poster="${esc(v2.image || '')}" onerror="handleVideoError(this)" aria-hidden="true" tabindex="-1"></video></button>`;
     slides.push(`<div class="gallery-slide">${slot1}${slot2}</div>`);
   }
   // [clone of last] + real slides + [clone of first]
-  if (slides.length) grid.innerHTML = [slides[sc - 1], ...slides, slides[0]].join("");
+  if (slides.length) grid.innerHTML = [psClone(slides[sc - 1]), ...slides, psClone(slides[0])].join("");
   updateVideoScroll();
   playCurrentVideoSlide();
 }
@@ -283,13 +297,14 @@ function renderVideoGallery() {
 function updateVideoScroll() {
   const total = videoSlideCount() + 2;
   $("videoGrid").style.transform = `translateX(${-(currentVideoSlide + 1) * (100 / total)}%)`;
+  psOnlyCurrent($("videoGrid"), currentVideoSlide + 1);
 }
 
 function renderVideoDots() {
   const sc = videoSlideCount();
   const active = ((currentVideoSlide % sc) + sc) % sc;
   $("videoDots").innerHTML = Array.from({ length: sc }, (_, i) =>
-    `<button class="gallery-dot ${i === active ? "active" : ""}" onclick="setVideoSlide(${i})" aria-label="Video slide ${i + 1}"></button>`
+    `<button type="button" class="gallery-dot ${i === active ? "active" : ""}" onclick="setVideoSlide(${i})" aria-label="Video slide ${i + 1}" aria-pressed="${i === active}"></button>`
   ).join("");
 }
 
@@ -346,7 +361,7 @@ function playCurrentVideoSlide() {
 
       if (isCurrent) {
         v.preload = "auto";
-        const tryPlay = () => { clearLoadWatchdog(v); v.play().catch(() => {}); };
+        const tryPlay = () => { clearLoadWatchdog(v); if (window.PSMotion && PSMotion.paused()) return; v.play().catch(() => {}); };
         v._stallHandler = () => setTimeout(tryPlay, 300);
         v.addEventListener("waiting", v._stallHandler);
         v.addEventListener("stalled", v._stallHandler);
@@ -582,6 +597,7 @@ async function submitContact(formData) {
   btn.textContent = "Sending…";
 
   try {
+    if (window.PSFormConsent) PSFormConsent.stamp(fd); // timestamped privacy/marketing consent
     const res = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { Accept: "application/json" }, body: fd });
     const data = await res.json();
     if (res.ok && data.success) {

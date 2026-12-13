@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-CA">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,12 +8,12 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="preconnect" href="https://images.pexels.com">
     <link rel="dns-prefetch" href="https://buy.stripe.com">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="fonts.css">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="consent.css">
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- ===== Header / Nav ===== -->
     <header class="site-header" id="top">
         <div class="wrap nav">
@@ -32,6 +32,8 @@
             </nav>
         </div>
     </header>
+
+    <main id="main" tabindex="-1">
 
     <!-- ===== Hero ===== -->
     <section class="hero" id="hero">
@@ -74,7 +76,8 @@
                 <h2>Video Gallery</h2>
                 <p>Exclusive video content and clips — <em>click any video to watch full screen</em> - demo site videos may lag</p>
             </div>
-            <div class="gallery-container" id="videoGalleryImages">
+            <p class="ps-motion-row"><button type="button" class="ps-motion-btn" data-motion-toggle><span data-motion-icon aria-hidden="true">&#10074;&#10074;</span><span data-motion-label>Pause motion</span></button></p>
+                <div class="gallery-container" id="videoGalleryImages">
                 <button class="gallery-arrow gallery-prev" id="videoPrev" aria-label="Previous video">❮</button>
                 <div class="gallery-viewport">
                     <div class="gallery-grid" id="videoGrid"></div>
@@ -194,7 +197,7 @@
                     <div class="contact-stat"><span>🎨</span><div><strong>Custom content</strong><p>Personalized photos, videos & shoutouts</p></div></div>
                     <div class="contact-stat"><span>🔒</span><div><strong>100% private</strong><p>Your message stays between us</p></div></div>
                 </div>
-                <form id="contactForm" class="contact-form">
+                <form id="contactForm" class="contact-form" data-consent-purpose="reply to my message" data-consent-marketing>
                     <div class="form-group">
                         <label for="name">Your Name</label>
                         <input type="text" id="name" name="name" placeholder="First name is fine" required>
@@ -226,16 +229,18 @@
         </div>
     </section>
 
+    </main>
+
     <!-- ===== Footer ===== -->
     <footer class="footer">
         <div class="wrap">
             <div class="footer-content">
                 <div class="footer-section">
-                    <h4>Mara Solenne</h4>
+                    <h3 class="ps-h4">Mara Solenne</h3>
                     <p>Fashion Modelling • Merch Selling • Content Creation</p>
                 </div>
                 <div class="footer-section">
-                    <h4>Quick Links</h4>
+                    <h3 class="ps-h4">Quick Links</h3>
                     <ul>
                         <li><a href="#gallery">Photos</a></li>
                         <li><a href="#videos">Videos</a></li>
@@ -246,7 +251,7 @@
                     </ul>
                 </div>
                 <div class="footer-section">
-                    <h4>Follow</h4>
+                    <h3 class="ps-h4">Follow</h3>
                     <p>
                         <a href="#links">Instagram</a> •
                         <a href="#links">TikTok</a> •
@@ -264,10 +269,12 @@
                 </p>
             </div>
         </div>
+    
+        <nav class="ps-legal" aria-label="Legal"><div class="wrap"><ul><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><a href="cookies.html">Cookies</a></li><li><a href="refund-policy.html">Refunds</a></li><li><a href="accessibility.html">Accessibility</a></li><li><button type="button" data-cc-open>Cookie settings</button></li></ul></div></nav>
     </footer>
 
     <!-- ===== Lightbox ===== -->
-    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full size photo">
+    <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full size photo" data-ps-dialog>
         <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
         <button class="lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
         <button class="lightbox-prev" id="lightboxPrev" aria-label="Previous photo">❮</button>
@@ -277,7 +284,7 @@
     </div>
 
     <!-- ===== Video Lightbox ===== -->
-    <div id="videoLightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full screen video">
+    <div id="videoLightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Full screen video" data-ps-dialog>
         <div class="lightbox-backdrop" id="videoLightboxBackdrop"></div>
         <button class="lightbox-close" id="videoLightboxClose" aria-label="Close">✕</button>
         <button class="lightbox-prev" id="videoLightboxPrev" aria-label="Previous video">❮</button>
@@ -293,5 +300,10 @@
 
     <script src="video-data.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="consent-config.js"></script>
+    <script src="consent.js"></script>
+    <script src="form-consent.js"></script>
+    <script src="dialog-a11y.js"></script>
+    <script src="motion-toggle.js"></script>
 </body>
 </html>
