@@ -1,3 +1,8 @@
 node_modules/
 package-lock.json
 .env
+
+# Local media (site loads from Pexels)
+assets/photos/
+assets/posters/
+assets/videos/
